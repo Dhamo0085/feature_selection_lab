@@ -1,0 +1,33 @@
+# ORIGINAL Feature_Selection.ipynb (baseline 664c35d) executed top to bottom
+# Python 3.12.14, pandas 3.1.1, scikit-learn 1.9.1; allow_errors=True
+
+code cells: 28, cells that raised an error: 14
+
+cell [14] TypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given
+      (cell starts: # Split feature and target vectors)
+cell [21] NameError: name 'X' is not defined
+      (cell starts: # Calculate evaluation metrics)
+cell [27] AttributeError: 'Series' object has no attribute 'iteritems'
+      (cell starts: # Get the absolute value of the correlation)
+cell [29] NameError: name 'names' is not defined
+      (cell starts: # Evaluate the model with new features)
+cell [31] NameError: name 'names' is not defined
+      (cell starts: # Set figure size)
+cell [36] NameError: name 'names' is not defined
+      (cell starts: # Remove the features with high correlation to other features)
+cell [41] NameError: name 'X' is not defined
+      (cell starts: univariate_feature_names = univariate_selection())
+cell [42] NameError: name 'univariate_feature_names' is not defined
+      (cell starts: # Calculate and check model metrics)
+cell [47] NameError: name 'X' is not defined
+      (cell starts: def run_rfe():)
+cell [49] NameError: name 'rfe_feature_names' is not defined
+      (cell starts: # Calculate and check model metrics)
+cell [52] NameError: name 'X' is not defined
+      (cell starts: def feature_importances_from_tree_based_model_():)
+cell [53] NameError: name 'feature_imp_feature_names' is not defined
+      (cell starts: # Calculate and check model metrics)
+cell [55] NameError: name 'X' is not defined
+      (cell starts: def run_l1_regularization():)
+cell [56] NameError: name 'l1reg_feature_names' is not defined
+      (cell starts: # Calculate and check model metrics)

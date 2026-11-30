@@ -1,0 +1,23 @@
+# FIXED Feature_Selection.ipynb executed top to bottom (Python 3.12.14, pandas 3.1.1, scikit-learn 1.9.1)
+
+cells that raised an error: none
+stderr warnings: two pandas 3 "inplace keyword in DataFrame.drop is deprecated" warnings (fixed in the next commit step: cells 9 and 11 no longer use inplace=)
+
+Final results table (cell 56):
+                    Accuracy       ROC  Precision    Recall  F1 Score  \
+All features        0.964912  0.979663   0.931818  0.976190  0.953488   
+Strong features     0.973684  0.987765   0.953488  0.976190  0.964706   
+Subset features     0.973684  0.991071   0.953488  0.976190  0.964706   
+F-test              0.973684  0.987103   0.953488  0.976190  0.964706   
+RFE                 0.964912  0.987599   0.931818  0.976190  0.953488   
+Feature Importance  0.964912  0.981978   0.931818  0.976190  0.953488   
+L1 Reg              0.929825  0.988922   0.886364  0.928571  0.906977   
+
+                    Feature Count  
+All features                   30  
+Strong features                25  
+Subset features                22  
+F-test                         20  
+RFE                            20  
+Feature Importance             15  
+L1 Reg                         18  
