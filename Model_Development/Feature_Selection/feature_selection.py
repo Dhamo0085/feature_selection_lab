@@ -292,8 +292,9 @@ def to_markdown(df: pd.DataFrame, digits: int = 4) -> str:
     shown = df.copy()
     cols = ["method"] + list(shown.columns)
     lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    for label, row in shown.iterrows():
-        cells = [str(label)] + [f"{v:.{digits}f}" if isinstance(v, float) else str(v) for v in row]
+    # itertuples keeps each column's dtype (iterrows would turn ints into floats)
+    for label, *values in shown.itertuples():
+        cells = [str(label)] + [f"{v:.{digits}f}" if isinstance(v, float) else str(v) for v in values]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
 
