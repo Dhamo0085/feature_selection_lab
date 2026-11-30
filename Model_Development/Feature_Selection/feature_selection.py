@@ -139,7 +139,7 @@ def select_feature_importance(X, y, k, threshold: float = 0.013):
 
 def select_l1(X, y, k):
     """Notebook: SelectFromModel(LinearSVC(C=1, penalty='l1'))."""
-    selector = SelectFromModel(LinearSVC(C=1, penalty="l1", dual=False, max_iter=5000)).fit(_scaled(X), y)
+    selector = SelectFromModel(LinearSVC(C=1, penalty="l1", dual=False, max_iter=5000, random_state=RANDOM_STATE)).fit(_scaled(X), y)
     return list(X.columns[selector.get_support()])
 
 

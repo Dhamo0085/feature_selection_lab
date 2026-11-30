@@ -1,0 +1,22 @@
+$ pytest --cov=Model_Development/Feature_Selection --cov-report=term-missing
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: ~/Downloads/MLOPs_LAB/feature_selection_lab
+configfile: pytest.ini
+testpaths: Model_Development/Feature_Selection/tests
+plugins: cov-7.1.0, platformdirs-4.14.9
+collected 58 items
+
+Model_Development/Feature_Selection/tests/test_feature_selection.py .... [  6%]
+.............................................                            [ 84%]
+Model_Development/Feature_Selection/tests/test_notebook.py .........     [100%]
+
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.14-final-0 _______________
+
+Name                                                       Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------------------
+Model_Development/Feature_Selection/feature_selection.py     215      1    99%   370
+----------------------------------------------------------------------------------------
+TOTAL                                                        215      1    99%
+======================== 58 passed in 72.55s (0:01:12) =========================
