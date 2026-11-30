@@ -1,5 +1,6 @@
 # feature_selection_lab
 
+[![tests](https://github.com/Dhamo0085/feature_selection_lab/actions/workflows/tests.yml/badge.svg)](https://github.com/Dhamo0085/feature_selection_lab/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E)
 
@@ -70,6 +71,7 @@ cd Model_Development/Feature_Selection
 python feature_selection.py                          # all 9 methods, 5-fold x 2 repeats (~40 s)
 python feature_selection.py --holdout-only           # only the notebook's single split (a few seconds)
 python feature_selection.py --methods f_test rfe l1 --folds 10 --repeats 3
+pip install notebook                                 # Jupyter is not needed for the script or the tests
 jupyter notebook Feature_Selection.ipynb             # the original lab, now runs top to bottom
 ```
 
@@ -108,7 +110,8 @@ git log --oneline
 | `64f34cf` | feat: leakage-free, cross-validated comparison (`feature_selection.py`) |
 | `12eab58` | test, ci: 58 tests, notebook executed in CI, Python 3.12/3.13 |
 | `080c469` | fix: seed the L1 LinearSVC so results are identical across runs (F7) |
-| *(latest)* | docs: this README |
+| `74b13ef` | docs: README and captured evidence |
+| *(latest)* | docs: CI badge and results after the first green run; Jupyter install note |
 
 Raw output behind every number in this README is in [`docs/evidence/`](docs/evidence):
 
@@ -212,7 +215,10 @@ So the practical pick is **Feature Importance**: the best mean F1, about half th
 
 ## 6. Testing
 
-**Original: 0 tests → Now: 58 test cases** (31 test functions). Locally: **58 passed** on Python 3.12.14 and 3.13.0, in fresh virtualenvs.
+**Original: 0 tests → Now: 58 test cases** (31 test functions).
+
+- **CI (Ubuntu, Python 3.12 and 3.13): 58 passed**, 99% coverage, notebook executed ([first run](https://github.com/Dhamo0085/feature_selection_lab/actions/runs/46370562549)).
+- **Locally (macOS): 58 passed** on Python 3.12.14 and 3.13.0, in fresh virtualenvs.
 
 | File | Cases | Covers |
 |---|---:|---|
@@ -229,7 +235,7 @@ So the practical pick is **Feature Importance**: the best mean F1, about half th
 
 The only uncovered line is the `sys.exit(main())` entry point. The notebook is covered by actually executing it, not by line coverage.
 
-**CI:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on Python 3.12 and 3.13: pytest with coverage (including notebook execution), then the full comparison, with the `results/` folder uploaded as a workflow artifact.
+**CI:** [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on Python 3.12 and 3.13: pytest with coverage (including notebook execution), then the full comparison, with the `results/` folder uploaded as a workflow artifact. In the [first run](https://github.com/Dhamo0085/feature_selection_lab/actions/runs/46370562549), both versions printed the same table as locally (e.g. Feature Importance F1 0.9567 ± 0.0246, stability 0.9126) and uploaded `feature-selection-results-py3.12` / `-py3.13`.
 
 ---
 
